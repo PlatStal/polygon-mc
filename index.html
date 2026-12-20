@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ПОЛИГОН — военный Minecraft-сервер</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d100a;
+  --bg-2:#12160e;
+  --card:#161b11;
+  --card-2:#1b2115;
+  --ink:#e4e7d8;
+  --ink-soft:#b9c0a9;
+  --muted:#828b73;
+  --line:#262e1c;
+  --line-soft:#1f2617;
+  --green:#a9d456;
+  --green-deep:#8fb63c;
+  --green-bright:#c6f24e;
+  --amber:#ffb020;
+  --blue:#5bc8ff;
+  --red:#ff5b4a;
+  --radius:12px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+    radial-gradient(760px 520px at 12% -8%, rgba(169,212,86,.10), transparent 62%),
+    radial-gradient(700px 600px at 92% 8%, rgba(255,176,32,.06), transparent 62%),
+    radial-gradient(900px 700px at 50% 112%, rgba(91,200,255,.05), transparent 62%);
+}
+
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
+  background-size:52px 52px;
+  mask-image:radial-gradient(circle at 50% 28%, #000 18%, transparent 82%);
+}
+
+::selection{background:var(--green);color:#0d100a}
+
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--bg-2)}
+::-webkit-scrollbar-thumb{background:#2c3520;border-radius:10px;border:2px solid var(--bg-2)}
+::-webkit-scrollbar-thumb:hover{background:var(--green-deep)}
+
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* ---------- HEADER ---------- */
+header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(13,16,10,.82);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:72px;
+  gap:24px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color:var(--ink);
+  flex-shrink:0;
+}
+
+.logo-mark{
+  width:38px;height:38px;
+  border-radius:9px;
+  background:linear-gradient(145deg,var(--green-bright),#5f8f12);
+  display:grid;place-items:center;
+  color:#0d100a;
+  box-shadow:0 0 20px rgba(169,212,86,.28);
+}
+.logo-mark svg{width:21px;height:21px}
+
+.logo-text{display:flex;flex-direction:column;line-height:1.1}
+.logo-text b{font-size:17px;letter-spacing:3px;font-weight:900}
+.logo-text span{
+  font-family:'JetBrains Mono',monospace;
+  font-size:9px;color:var(--muted);letter-spacing:1.6px;
+}
+
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{
+  color:var(--muted);
+  text-decoration:none;
+  font-size:14px;
+  font-weight:500;
+  padding:8px 13px;
+  border-radius:8px;
+  transition:.2s;
+  white-space:nowrap;
+}
+.nav-links a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+
+.nav-cta{display:flex;align-items:center;gap:12px;flex-shrink:0}
+
+/* ---------- BUTTONS ---------- */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:13px 22px;
+  border-radius:10px;
+  font-weight:700;
+  font-size:14.5px;
+  text-decoration:none;
+  border:1px solid transparent;
+  cursor:pointer;
+  transition:.2s;
+  font-family:inherit;
+  white-space:nowrap;
+}
+.btn svg{width:17px;height:17px}
+
+.btn-primary{
+  background:var(--green-bright);
+  color:#0d100a;
+  box-shadow:0 5px 18px rgba(169,212,86,.22);
+}
+.btn-primary:hover{
+  background:#d4ff5e;
+  transform:translateY(-2px);
+  box-shadow:0 9px 26px rgba(169,212,86,.34);
+}
+
+.btn-ghost{
+  background:var(--card);
+  color:var(--ink);
+  border-color:var(--line);
+}
+.btn-ghost:hover{
+  border-color:var(--green-deep);
+  background:var(--card-2);
+  transform:translateY(-2px);
+}
+
+.btn-sm{padding:9px 16px;font-size:13px;border-radius:8px}
+
+/* ---------- HERO ---------- */
+.hero{padding:92px 0 78px}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:56px;
+  align-items:center;
+}
+
+.hero-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  letter-spacing:1.8px;
+  color:var(--green-bright);
+  padding:7px 14px;
+  border:1px solid rgba(169,212,86,.30);
+  background:rgba(169,212,86,.07);
+  border-radius:100px;
+  margin-bottom:24px;
+  text-transform:uppercase;
+  font-weight:500;
+}
+
+.hero h1{
+  font-size:clamp(42px,6.4vw,74px);
+  line-height:1.02;
+  font-weight:900;
+  letter-spacing:-2.5px;
+  margin-bottom:20px;
+}
+.hero h1 em{
+  font-style:normal;
+  color:var(--green-bright);
+}
+
+.hero p.lead{
+  font-size:17px;
+  color:var(--muted);
+  max-width:540px;
+  margin-bottom:32px;
+  line-height:1.72;
+}
+
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+
+.hero-stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  max-width:600px;
+}
+.stat{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:15px 14px;
+  transition:.22s;
+}
+.stat:hover{border-color:var(--green-deep);transform:translateY(-3px)}
+.stat b{
+  display:block;
+  font-size:22px;
+  font-weight:800;
+  color:var(--green-bright);
+  font-family:'JetBrains Mono',monospace;
+  line-height:1.15;
+}
+.stat span{
+  font-size:10.5px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.9px;
+}
+
+/* hero card */
+.hero-card{
+  background:linear-gradient(160deg,var(--card-2),var(--card));
+  border:1px solid var(--line);
+  color:var(--ink);
+  border-radius:18px;
+  padding:26px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 26px 60px rgba(0,0,0,.55);
+}
+.hero-card::before{
+  content:'';
+  position:absolute;
+  top:-70px;right:-70px;
+  width:210px;height:210px;
+  background:radial-gradient(circle,rgba(169,212,86,.18),transparent 70%);
+}
+.hc-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:18px;position:relative;
+}
+.hc-head b{font-size:13.5px;letter-spacing:.4px}
+.hc-head span{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;color:var(--muted);
+  padding:4px 10px;
+  border:1px solid var(--line);
+  border-radius:100px;
+  letter-spacing:1px;
+}
+.hc-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:11px 0;
+  border-bottom:1px dashed var(--line);
+  font-size:13.5px;
+  position:relative;
+}
+.hc-row:last-of-type{border-bottom:none}
+.hc-row span{color:var(--muted)}
+.hc-row b{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink)}
+.hc-row b.good{color:var(--green-bright)}
+
+.hc-ip{
+  margin-top:18px;
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px 15px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:13.5px;
+  color:var(--ink);
+  position:relative;
+  cursor:pointer;
+  transition:.2s;
+}
+.hc-ip:hover{border-color:var(--green-deep)}
+.hc-ip small{color:var(--muted);font-size:10px;display:block;letter-spacing:1.2px}
+.hc-ip .copy{color:var(--green-bright);font-size:10.5px;font-weight:700;letter-spacing:1px}
+
+/* ---------- SECTIONS ---------- */
+.section{padding:84px 0;position:relative}
+.section + .section{border-top:1px solid var(--line)}
+
+.sec-head{margin-bottom:44px;max-width:640px}
+.sec-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  letter-spacing:2.4px;
+  color:var(--green-bright);
+  text-transform:uppercase;
+  display:block;
+  margin-bottom:13px;
+  font-weight:500;
+}
+.sec-head h2{
+  font-size:clamp(28px,3.6vw,40px);
+  font-weight:800;
+  letter-spacing:-1.2px;
+  line-height:1.1;
+  margin-bottom:11px;
+  color:var(--ink);
+}
+.sec-head p{color:var(--muted);font-size:15.5px}
+
+/* ---------- UPDATES ---------- */
+.updates-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:18px;
+}
+
+.update-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:26px;
+  transition:.26s;
+  position:relative;
+  overflow:hidden;
+}
+.update-card::after{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--green-bright),transparent);
+  opacity:0;transition:.26s;
+}
+.update-card:hover{
+  border-color:var(--green-deep);
+  box-shadow:0 16px 40px rgba(0,0,0,.45);
+}
+.update-card:hover::after{opacity:1}
+
+.uc-top{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:16px;gap:10px;
+}
+.ver{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11.5px;
+  font-weight:700;
+  color:#0d100a;
+  background:var(--green-bright);
+  padding:4px 10px;
+  border-radius:6px;
+  letter-spacing:.5px;
+}
+.ver.old{background:var(--card-2);color:var(--muted);border:1px solid var(--line)}
+.uc-date{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11.5px;color:var(--muted);
+}
+
+.update-card h3{
+  font-size:20px;
+  font-weight:800;
+  margin-bottom:16px;
+  letter-spacing:-.3px;
+}
+
+.changes{list-style:none;display:flex;flex-direction:column;gap:10px}
+.changes li{
+  font-size:13.5px;
+  color:var(--ink-soft);
+  padding-left:22px;
+  position:relative;
+  line-height:1.65;
+}
+.changes li b{
+  color:var(--ink);
+  font-weight:700;
+}
+.changes li::before{
+  position:absolute;left:0;top:1px;
+  font-family:'JetBrains Mono',monospace;
+  font-weight:700;
+  font-size:13px;
+}
+.changes li.add::before{content:'+';color:var(--green-bright)}
+.changes li.chg::before{content:'~';color:var(--amber)}
+.changes li.fix::before{content:'✓';color:var(--blue)}
+.changes li.del::before{content:'−';color:var(--red)}
+
+/* ---------- NEWS ---------- */
+.news-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(296px,1fr));
+  gap:20px;
+}
+
+.news-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  transition:.26s;
+  text-decoration:none;
+  color:inherit;
+}
+.news-card:hover{
+  border-color:var(--green-deep);
+  transform:translateY(-4px);
+  box-shadow:0 18px 44px rgba(0,0,0,.5);
+}
+
+.news-thumb{
+  height:132px;
+  position:relative;
+  overflow:hidden;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#1b2413,#0c1008);
+  border-bottom:1px solid var(--line);
+}
+.news-thumb::before{
+  content:'';
+  position:absolute;inset:0;
+  background-image:repeating-linear-gradient(45deg, rgba(169,212,86,.07) 0 11px, transparent 11px 22px);
+}
+.news-thumb::after{
+  content:'';
+  position:absolute;
+  width:170px;height:170px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(169,212,86,.20),transparent 70%);
+  top:-44px;right:-34px;
+}
+.news-thumb svg{
+  width:42px;height:42px;
+  color:var(--green-bright);
+  position:relative;
+  z-index:1;
+  opacity:.85;
+}
+
+.news-body{padding:20px;display:flex;flex-direction:column;gap:9px;flex:1}
+.news-meta{
+  display:flex;align-items:center;gap:10px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:10.5px;color:var(--muted);
+  text-transform:uppercase;letter-spacing:1px;
+  flex-wrap:wrap;
+}
+.news-tag{
+  color:var(--green-bright);
+  background:rgba(169,212,86,.09);
+  border:1px solid rgba(169,212,86,.24);
+  padding:3px 8px;border-radius:5px;
+  font-weight:500;
+}
+.news-tag.upcoming{
+  color:#0d100a;
+  background:var(--green-bright);
+  border-color:var(--green-bright);
+  font-weight:700;
+}
+.news-card h3{
+  font-size:17px;font-weight:800;line-height:1.35;letter-spacing:-.2px;
+}
+.news-card p{
+  font-size:13.5px;color:var(--muted);line-height:1.6;flex:1;
+}
+.news-more{
+  font-size:13px;font-weight:700;color:var(--green-bright);
+  display:inline-flex;align-items:center;gap:6px;margin-top:4px;
+}
+.news-more svg{width:14px;height:14px;transition:transform .25s}
+.news-card:hover .news-more svg{transform:translateX(4px)}
+
+/* ---------- SHOP ---------- */
+.shop-top{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:24px;flex-wrap:wrap;margin-bottom:32px;
+}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  padding:9px 17px;
+  border-radius:100px;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--muted);
+  cursor:pointer;
+  transition:.2s;
+  letter-spacing:.6px;
+  text-transform:uppercase;
+}
+.tab:hover{color:var(--ink);border-color:var(--green-deep)}
+.tab.active{
+  background:var(--green-bright);
+  color:#0d100a;
+  border-color:var(--green-bright);
+  font-weight:700;
+}
+
+.shop-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(228px,1fr));
+  gap:16px;
+}
+
+.item{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:20px;
+  display:flex;flex-direction:column;
+  gap:14px;
+  transition:.24s;
+  position:relative;
+  overflow:hidden;
+}
+.item:hover{
+  transform:translateY(-4px);
+  box-shadow:0 16px 40px rgba(0,0,0,.5);
+  border-color:var(--green-deep);
+}
+.item.hide{display:none}
+
+.item-icon{
+  width:50px;height:50px;
+  border-radius:11px;
+  display:grid;place-items:center;
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  color:var(--green-bright);
+  transition:.22s;
+}
+.item-icon svg{width:25px;height:25px}
+.item:hover .item-icon{border-color:var(--green-deep);box-shadow:0 0 18px rgba(169,212,86,.16)}
+
+.item h4{
+  font-size:15.5px;
+  font-weight:800;
+  letter-spacing:-.2px;
+  line-height:1.3;
+  flex:1;
+}
+
+.item-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;
+  padding-top:14px;
+  border-top:1px dashed var(--line);
+}
+.price{
+  font-family:'JetBrains Mono',monospace;
+  font-size:18px;
+  font-weight:700;
+  color:var(--ink);
+  white-space:nowrap;
+}
+.price small{font-size:12px;color:var(--muted);font-weight:400}
+
+.item .btn-sm{flex-shrink:0}
+
+/* ---------- DOWNLOAD ---------- */
+.download{
+  background:linear-gradient(150deg,var(--card-2),var(--card));
+  border:1px solid var(--line);
+  color:var(--ink);
+  border-radius:20px;
+  padding:clamp(28px,5vw,50px);
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:44px;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 30px 70px rgba(0,0,0,.55);
+}
+.download::before{
+  content:'';
+  position:absolute;
+  width:420px;height:420px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(169,212,86,.14),transparent 70%);
+  bottom:-180px;left:-110px;
+}
+.download > *{position:relative}
+
+.download .sec-label{color:var(--green-bright)}
+
+.download h2{
+  font-size:clamp(26px,3.4vw,36px);
+  font-weight:800;
+  letter-spacing:-1px;
+  line-height:1.12;
+  margin-bottom:14px;
+  color:var(--ink);
+}
+.download > div > p{
+  color:var(--muted);
+  font-size:15px;
+  margin-bottom:24px;
+  max-width:470px;
+  line-height:1.7;
+}
+
+.dl-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+
+.dl-meta{display:flex;gap:26px;flex-wrap:wrap}
+.dl-meta div{font-size:12.5px;color:var(--muted)}
+.dl-meta b{
+  display:block;
+  font-family:'JetBrains Mono',monospace;
+  font-size:13.5px;
+  color:var(--ink);
+  margin-top:3px;
+}
+
+.dl-box{
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:22px;
+}
+.dl-box h5{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10.5px;
+  letter-spacing:1.9px;
+  color:var(--green-bright);
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+.dl-line{
+  display:flex;justify-content:space-between;gap:10px;
+  padding:10px 0;
+  border-bottom:1px dashed var(--line);
+  font-size:13px;
+}
+.dl-line:last-child{border-bottom:none}
+.dl-line span{color:var(--muted)}
+.dl-line b{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--ink)}
+
+/* ---------- FOOTER ---------- */
+footer{
+  border-top:1px solid var(--line);
+  padding:42px 0 32px;
+  background:var(--bg-2);
+}
+.foot-grid{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  gap:34px;flex-wrap:wrap;margin-bottom:30px;
+}
+.foot-brand{max-width:280px}
+.foot-brand p{font-size:13.5px;color:var(--muted);margin-top:14px;line-height:1.6}
+.foot-col h6{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10.5px;letter-spacing:1.6px;
+  color:var(--muted);text-transform:uppercase;margin-bottom:13px;
+  font-weight:500;
+}
+.foot-col a{
+  display:block;
+  color:var(--ink-soft);text-decoration:none;font-size:13.5px;
+  padding:5px 0;transition:.2s;
+}
+.foot-col a:hover{color:var(--green-bright)}
+.foot-bottom{
+  border-top:1px solid var(--line);
+  padding-top:20px;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:12px;color:var(--muted);
+  font-family:'JetBrains Mono',monospace;
+}
+.foot-bottom a{color:var(--muted);text-decoration:none}
+.foot-bottom a:hover{color:var(--green-bright)}
+
+/* ---------- REVEAL ---------- */
+.reveal{
+  opacity:0;
+  transform:translateY(22px);
+  transition:opacity .65s cubic-bezier(.2,.7,.3,1), transform .65s cubic-bezier(.2,.7,.3,1);
+}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1020px){
+  .hero-grid{grid-template-columns:1fr;gap:42px}
+  .hero{padding:64px 0 54px}
+  .download{grid-template-columns:1fr;gap:30px}
+  .nav-links{display:none}
+}
+@media(max-width:640px){
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .section{padding:58px 0}
+  .nav{height:64px}
+  .hero h1{letter-spacing:-1.2px}
+  .foot-grid{gap:24px}
+  .update-card{padding:20px}
+  .update-card h3{font-size:18px}
+  .shop-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .item{padding:16px;gap:11px}
+  .item-icon{width:44px;height:44px}
+  .item-icon svg{width:22px;height:22px}
+  .item h4{font-size:14px}
+  .price{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="7"/>
+          <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <b>ПОЛИГОН</b>
+        <span>MILITARY MINECRAFT</span>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#updates">Обновления</a></li>
+      <li><a href="#news">Новости</a></li>
+      <li><a href="#shop">Донат-магазин</a></li>
+      <li><a href="#download">Скачать</a></li>
+    </ul>
+
+    <div class="nav-cta">
+      <a href="#download" class="btn btn-primary btn-sm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/>
+        </svg>
+        Играть
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-tag">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2l9 4v6c0 5-4 9-9 10-5-1-9-5-9-10V6l9-4z"/></svg>
+        Сезон 4 · Операция «Гроза»
+      </span>
+
+      <h1>Твой <em>полигон</em>.<br>Твой бой.</h1>
+
+      <p class="lead">
+        Военный Minecraft-сервер с реалистичным оружием, тактическими отрядами,
+        захватом точек и полноценной экономикой. Строй, воюй, командуй — здесь
+        каждая пуля имеет значение.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#download" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/>
+          </svg>
+          Скачать лаунчер
+        </a>
+        <a href="#shop" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 6h15l-2 9H8L6 6zM6 6L5 3H2M9 20a1 1 0 100-2 1 1 0 000 2zM18 20a1 1 0 100-2 1 1 0 000 2z"/>
+          </svg>
+          Донат-магазин
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><b>4</b><span>Сезона</span></div>
+        <div class="stat"><b>1.20.4</b><span>Версия</span></div>
+        <div class="stat"><b>99.9%</b><span>Аптайм</span></div>
+        <div class="stat"><b>24/7</b><span>Поддержка</span></div>
+      </div>
+    </div>
+
+    <aside class="hero-card">
+      <div class="hc-head">
+        <b>Статус сервера</b>
+        <span>LIVE</span>
+      </div>
+      <div class="hc-row"><span>Название</span><b>ПОЛИГОН</b></div>
+      <div class="hc-row"><span>Режим</span><b>Война фракций</b></div>
+      <div class="hc-row"><span>Сезон</span><b class="good">4 — «Гроза»</b></div>
+      <div class="hc-row"><span>Пинг</span><b class="good">24 ms</b></div>
+      <div class="hc-row"><span>До вайпа</span><b>27 дней</b></div>
+
+      <div class="hc-ip" onclick="copyIP(this)">
+        <div>
+          <small>IP СЕРВЕРА</small>
+          play.poligon-mc.ru
+        </div>
+        <span class="copy">КОПИРОВАТЬ</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ UPDATES ============ -->
+<section class="section" id="updates">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-label">// 01 — Журнал изменений</span>
+      <h2>Последние обновления</h2>
+      <p>Свежие изменения — первыми.</p>
+    </div>
+
+    <div class="updates-grid">
+
+      <!-- 20 декабря 2026 (новейшее) -->
+      <article class="update-card reveal">
+        <div class="uc-top">
+          <span class="ver">v3.2</span>
+          <span class="uc-date">20 декабря 2026</span>
+        </div>
+        <h3>Глобальная перестройка</h3>
+        <ul class="changes">
+          <li class="chg">Глобальная перестройка карты, увеличен размер: 3×3 км → 8×8 км</li>
+          <li class="chg">При смерти игрок больше не видит стандартный экран, а видит чёрный экран с помехами</li>
+          <li class="chg">Переработаны звуки большинства оружий</li>
+          <li class="add"><b>Добавлено оружие:</b> ВПО-209, PSA PA-10, KAC KS-1, AR-57, SIG MG-338, Lifecard, АК-12 2016 года, DVL-10, ВССК «Выхлоп», AW-50, AXMS, СВД, TTI Pit Viper</li>
+          <li class="add"><b>Новая техника:</b> Т-72А, Т-72Б, Т-72Б (1985), Т-72Б (1989), Т-72Б2, Т-72Б3, Т-72Б3 УБХ 2016 года, Т-72Б3М, Т-90А, Т-90М «Прорыв», Т-90М 2022 года, Т-90М «Арена-М», БТР-80, БТР-82А, БТР-82АТ, БТР-4Е, БТР-4Е1, Leopard 2A4, Leopard 2A5, Leopard 2A6, Leopard 2A7V, линейка M1A1, линейка M1A2, линейка Bredley, линейка гражданской техники</li>
+        </ul>
+      </article>
+
+      <!-- 13 сентября 2026 -->
+      <article class="update-card reveal">
+        <div class="uc-top">
+          <span class="ver old">v3.1</span>
+          <span class="uc-date">13 сентября 2026</span>
+        </div>
+        <h3>Переработка карты и чистка арсенала</h3>
+        <ul class="changes">
+          <li class="chg">Полностью переработана карта</li>
+          <li class="del"><b>Выведено из игры:</b> AK-204, АК-205, АК-104, M1A2 SEP V3, Т-80У, Т-80БВ, 2С25 Спрут-СД</li>
+        </ul>
+      </article>
+
+      <!-- 6 июня 2026 (старейшее) -->
+      <article class="update-card reveal">
+        <div class="uc-top">
+          <span class="ver old">v3.0</span>
+          <span class="uc-date">6 июня 2026</span>
+        </div>
+        <h3>Расширение карты и арсенала</h3>
+        <ul class="changes">
+          <li class="add">Расширена карта</li>
+          <li class="add"><b>Новое оружие:</b> АК-12, АК-15, АК-105, АК-104, AR-15 MARKSMAN, AAC Honey Badger, АК-204 Зенит, АК-205 Зенит</li>
+          <li class="add"><b>Новая техника:</b> M1A2 SEP V3, Т-90А, Т-80У, Т-80БВ, 2С25 Спрут-СД, M3A3 Busk II</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWS ============ -->
+<section class="section" id="news">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-label">// 02 — Новости и события</span>
+      <h2>События полигона</h2>
+      <p>Прошедшие бои и анонсы будущих операций.</p>
+    </div>
+
+    <div class="news-grid">
+
+      <!-- Операция «Завод» -->
+      <a href="#" class="news-card reveal">
+        <div class="news-thumb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M3 21V9l5 3V9l5 3V9l5 3v9H3z"/>
+            <path d="M7 21v-4h3v4"/>
+          </svg>
+        </div>
+        <div class="news-body">
+          <div class="news-meta">
+            <span class="news-tag">Событие</span>
+            <span>5 июля</span>
+          </div>
+          <h3>Операция «Завод»</h3>
+          <p>Штурм завода на тяжёлой технике. Около 50 бойцов с каждой из сторон боролись за него.</p>
+          <span class="news-more">
+            Читать далее
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- Бой в порту -->
+      <a href="#" class="news-card reveal">
+        <div class="news-thumb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M3 18l2-6h14l2 6"/>
+            <path d="M12 12V5M8 5h8"/>
+            <path d="M2 18c2 0 2 1.5 4 1.5s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5"/>
+          </svg>
+        </div>
+        <div class="news-body">
+          <div class="news-meta">
+            <span class="news-tag">Событие</span>
+            <span>19 августа</span>
+          </div>
+          <h3>Бой в порту</h3>
+          <p>Фракции боролись за каждый док в порту — участвовали как пехота, так и авиация с каждой из сторон. Бой за центральный ангар растянулся на 3 дня.</p>
+          <span class="news-more">
+            Читать далее
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- Ночная война (анонс) -->
+      <a href="#" class="news-card reveal">
+        <div class="news-thumb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M20 14.5A8 8 0 019.5 4 7 7 0 1020 14.5z"/>
+          </svg>
+        </div>
+        <div class="news-body">
+          <div class="news-meta">
+            <span class="news-tag upcoming">Анонс</span>
+            <span>27 декабря</span>
+          </div>
+          <h3>Ночная война</h3>
+          <p>27 декабря на всей карте будет бесконечная ночь. Спасёт только ПНВ или тепловизор — не жди, а приобрети такой девайс себе на шлем.</p>
+          <span class="news-more">
+            Читать далее
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHOP ============ -->
+<section class="section" id="shop">
+  <div class="wrap">
+    <div class="shop-top">
+      <div class="sec-head reveal" style="margin-bottom:0">
+        <span class="sec-label">// 03 — Донат-магазин</span>
+        <h2>Оружие и снаряжение</h2>
+        <p>Всё, что нужно для преимущества в бою. Выдача моментальная.</p>
+      </div>
+
+      <div class="tabs reveal">
+        <button class="tab active" data-cat="all">Всё</button>
+        <button class="tab" data-cat="weapon">Оружие</button>
+        <button class="tab" data-cat="gear">Снаряжение</button>
+        <button class="tab" data-cat="drone">Беспилотные летательные аппараты</button>
+      </div>
+    </div>
+
+    <div class="shop-grid" id="shopGrid">
+
+      <!-- Комплект бойца ССО -->
+      <article class="item reveal" data-cat="gear">
+        <div class="item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+            <path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3z"/>
+          </svg>
+        </div>
+        <h4>Комплект бойца ССО</h4>
+        <div class="item-foot">
+          <div class="price">150<small> ₽</small></div>
+          <button class="btn btn-primary btn-sm">Купить</button>
+        </div>
+      </article>
+
+      <!-- ВПО-209 -->
+      <article class="item reveal" data-cat="weapon">
+        <div class="item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+          </svg>
+        </div>
+        <h4>Карабин ВПО-209</h4>
+        <div class="item-foot">
+          <div class="price">90<small> ₽</small></div>
+          <button class="btn btn-primary btn-sm">Купить</button>
+        </div>
+      </article>
+
+      <!-- PSA PA-10 -->
+      <article class="item reveal" data-cat="weapon">
+        <div class="item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+          </svg>
+        </div>
+        <h4>Карабин PSA PA-10</h4>
+        <div class="item-foot">
+          <div class="price">110<small> ₽</small></div>
+          <button class="btn btn-primary btn-sm">Купить</button>
+        </div>
+      </article>
+
+      <!-- Remington MSR -->
+      <article class="item reveal" data-cat="weapon">
+        <div class="item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+          </svg>
+        </div>
+        <h4>Remington MSR</h4>
+        <div class="item-foot">
+          <div class="price">145<small> ₽</small></div>
+          <button class="btn btn-primary btn-sm">Купить</button>
+        </div>
+      </article>
+
+      <!-- AR-57 -->
+      <article class="item reveal" data-cat="weapon">
+        <div class="item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+          </svg>
+        </div>
+        <h4>AR-57</h4>
+        <div class="item-foot">
+          <div class="price">130<small> ₽</small></div>
+          <button class="btn btn-primary btn-sm">Купить</button>
+        </div>
+      </article>
+
+      <!-- Lifecard -->
+      <article class="item reveal" data-cat="weapon">
+        <div class="item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">
+            <rect x="4" y="8" width="16" height="8" rx="1.5"/>
+            <path d="M8 8V6h8v2"/>
+          </svg>
+        </div>
+        <h4>Lifecard</h4>
+        <div class="item-foot">
+          <div class="price">15<small> ₽</small></div>
+          <button class="btn btn-primary btn-sm">Купить</button>
+        </div>
+      </article>
+
+      <!-- FPV-Дрон -->
+      <article class="item reveal" data-cat="drone">
+        <div class="item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="2.4"/>
+            <path d="M4 4h4M16 4h4M4 20h4M16 20h4M7 7l2.4 2.4M17 7l-2.4 2.4M7 17l2.4-2.4M17 17l-2.4-2.4"/>
+          </svg>
+        </div>
+        <h4>FPV-Дрон Strike Сигнал 4x</h4>
+        <div class="item-foot">
+          <div class="price">30<small> ₽</small></div>
+          <button class="btn btn-primary btn-sm">Купить</button>
+        </div>
+      </article>
+
+      <!-- Шахед-136 -->
+      <article class="item reveal" data-cat="drone">
+        <div class="item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M12 3l6 10-6 3-6-3L12 3z"/>
+            <path d="M12 16v5M9 19h6"/>
+          </svg>
+        </div>
+        <h4>Шахед-136 · 0.5 скорость</h4>
+        <div class="item-foot">
+          <div class="price">80<small> ₽</small></div>
+          <button class="btn btn-primary btn-sm">Купить</button>
+        </div>
+      </article>
+
+      <!-- Орлан-10 -->
+      <article class="item reveal" data-cat="drone">
+        <div class="item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M3 12h7l2-5 2 5h7"/>
+            <path d="M12 12v6M9 18h6"/>
+          </svg>
+        </div>
+        <h4>Разведывательный БПЛА Орлан-10</h4>
+        <div class="item-foot">
+          <div class="price">75<small> ₽</small></div>
+          <button class="btn btn-primary btn-sm">Купить</button>
+        </div>
+      </article>
+
+      <!-- FP-5 Фламинго -->
+      <article class="item reveal" data-cat="drone">
+        <div class="item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M12 3l7 15-7-4-7 4L12 3z"/>
+          </svg>
+        </div>
+        <h4>FP-5 Фламинго</h4>
+        <div class="item-foot">
+          <div class="price">150<small> ₽</small></div>
+          <button class="btn btn-primary btn-sm">Купить</button>
+        </div>
+      </article>
+
+      <!-- АН-196 Лютый -->
+      <article class="item reveal" data-cat="drone">
+        <div class="item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M4 12l8-5 8 5-8 5-8-5z"/>
+            <path d="M12 7v10"/>
+          </svg>
+        </div>
+        <h4>АН-196 Лютый</h4>
+        <div class="item-foot">
+          <div class="price">100<small> ₽</small></div>
+          <button class="btn btn-primary btn-sm">Купить</button>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOWNLOAD ============ -->
+<section class="section" id="download">
+  <div class="wrap">
+    <div class="download reveal">
+      <div>
+        <span class="sec-label">// 04 — Сборка и лаунчер</span>
+        <h2>Скачай лаунчер<br>и вступай в бой</h2>
+        <p>
+          Фирменный лаунчер сам установит нужную версию, моды и ресурспак.
+          Никаких ручных настроек — запустил и играешь.
+        </p>
+
+        <div class="dl-actions">
+          <a href="#" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/>
+            </svg>
+            Скачать лаунчер · .exe
+          </a>
+          <a href="#" class="btn btn-ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>
+            </svg>
+            Сборка модов · .zip
+          </a>
+        </div>
+
+        <div class="dl-meta">
+          <div>Версия<b>1.20.4</b></div>
+          <div>Размер<b>84 МБ</b></div>
+          <div>Обновлено<b>20.12.2026</b></div>
+          <div>ОС<b>Windows / Linux</b></div>
+        </div>
+      </div>
+
+      <div class="dl-box">
+        <h5>Требования</h5>
+        <div class="dl-line"><span>Java</span><b>17+</b></div>
+        <div class="dl-line"><span>Оперативная память</span><b>4 ГБ+</b></div>
+        <div class="dl-line"><span>Видеокарта</span><b>2 ГБ VRAM</b></div>
+        <div class="dl-line"><span>Интернет</span><b>10 Мбит/с</b></div>
+        <div class="dl-line"><span>Место на диске</span><b>3 ГБ</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#" class="logo">
+          <div class="logo-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="7"/>
+              <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <b>ПОЛИГОН</b>
+            <span>MILITARY MINECRAFT</span>
+          </div>
+        </a>
+        <p>Военный Minecraft-сервер с тактическими боями, отрядами и экономикой. Сезон 4 — «Гроза».</p>
+      </div>
+
+      <div class="foot-col">
+        <h6>Разделы</h6>
+        <a href="#updates">Обновления</a>
+        <a href="#news">Новости</a>
+        <a href="#shop">Донат-магазин</a>
+        <a href="#download">Скачать</a>
+      </div>
+
+      <div class="foot-col">
+        <h6>Помощь</h6>
+        <a href="#">Правила сервера</a>
+        <a href="#">Как купить донат</a>
+        <a href="#">Частые вопросы</a>
+        <a href="#">Восстановление доступа</a>
+      </div>
+
+      <div class="foot-col">
+        <h6>Сообщество</h6>
+        <a href="#">Discord</a>
+        <a href="#">Telegram</a>
+        <a href="#">VK</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2025 ПОЛИГОН. Не связан с Mojang AB.</span>
+      <span>play.poligon-mc.ru</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------- Копирование IP ---------- */
+function copyIP(el){
+  const ip = 'play.poligon-mc.ru';
+  navigator.clipboard.writeText(ip).then(() => {
+    const label = el.querySelector('.copy');
+    const old = label.textContent;
+    label.textContent = 'СКОПИРОВАНО';
+    setTimeout(() => label.textContent = old, 1600);
+  }).catch(() => {});
+}
+
+/* ---------- Фильтр магазина ---------- */
+const tabs = document.querySelectorAll('.tab');
+const items = document.querySelectorAll('#shopGrid .item');
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+
+    const cat = tab.dataset.cat;
+    items.forEach(item => {
+      const match = cat === 'all' || item.dataset.cat === cat;
+      item.classList.toggle('hide', !match);
+    });
+  });
+});
+
+/* ---------- Появление при скролле ---------- */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = (i % 3) * 70 + 'ms';
+  observer.observe(el);
+});
+
+/* ---------- Плавный скролл с учётом шапки ---------- */
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    const id = link.getAttribute('href');
+    if (id === '#' || id.length < 2) return;
+    const target = document.querySelector(id);
+    if (!target) return;
+    e.preventDefault();
+    const top = target.getBoundingClientRect().top + window.scrollY - 72;
+    window.scrollTo({ top, behavior: 'smooth' });
+  });
+});
+</script>
+
+</body>
+</html>
